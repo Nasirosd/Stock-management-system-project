@@ -6,25 +6,14 @@ import { Outlet } from "react-router-dom";
 
 export default function RootComponent() {
   return (
-    <>
+    <Box className="app-shell">
       <NavBarComponent />
-      <Box
-        sx={
-          {
-            // bgcolor: "#DEE3E9",
-            // height: 899,
-          }
-        }
-      >
-        <Grid container spacing={0}>
-          <Grid item md={2} sm={0}>
-            <SideBarComponent />
-          </Grid>
-          <Grid item md={10}>
-            <Outlet />
-          </Grid>
-        </Grid>
+      <Box className="app-body">
+        <SideBarComponent />
+        <Box component="main" className="app-content">
+          <Outlet />
+        </Box>
       </Box>
-    </>
+    </Box>
   );
 }

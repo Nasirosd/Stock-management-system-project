@@ -28,3 +28,6 @@ Currently, two official plugins are available:
   ![click me](https://github.com/IMDADMI/inventory-management-system/blob/6-revenue-part/src/assets/Home.PNG?raw=true)
   - ## Growth
   ![click me](https://github.com/IMDADMI/inventory-management-system/blob/7-growth-part/src/assets/Home.PNG?raw=true)
+npm.cmd run dev -- --host 127.0.0.1
+password name:password
+email:admin@stockhub.com

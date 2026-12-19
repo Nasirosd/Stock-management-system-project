@@ -13,16 +13,13 @@ import {
   Button,
 } from "@mui/material";
 import {
-  HomeOutlined,
-  Inventory2Outlined,
-  SettingsOutlined,
-  DescriptionOutlined,
-  MonetizationOnOutlined,
-  CardTravelOutlined,
-  TrendingUpOutlined,
-  PeopleAltOutlined,
+  DashboardOutlined, CategoryOutlined, BrandingWatermarkOutlined,
+  StraightenOutlined, Inventory2Outlined, LocalShippingOutlined,
+  PeopleAltOutlined, ShoppingCartOutlined, PointOfSaleOutlined,
+  WarehouseOutlined, PaymentsOutlined, AssessmentOutlined,
+  ManageAccountsOutlined, SettingsOutlined,
 } from "@mui/icons-material";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function SideBarComponent() {
   const navigate = useNavigate();
@@ -38,38 +35,20 @@ export default function SideBarComponent() {
   //     }
   //     });
   const sideBarComponent = [
-    {
-      title: "Home",
-      component: <HomeOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Inventory",
-      component: <Inventory2Outlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Orders",
-      component: <CardTravelOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Customers",
-      component: <PeopleAltOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Revenue",
-      component: <MonetizationOnOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Growth",
-      component: <TrendingUpOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Reports",
-      component: <DescriptionOutlined fontSize="medium" color="primary" />,
-    },
-    {
-      title: "Settings",
-      component: <SettingsOutlined fontSize="medium" color="primary" />,
-    },
+    ["Dashboard", "/dashboard", <DashboardOutlined />],
+    ["Categories", "/categories", <CategoryOutlined />],
+    ["Brands", "/brands", <BrandingWatermarkOutlined />],
+    ["Units", "/units", <StraightenOutlined />],
+    ["Products", "/products", <Inventory2Outlined />],
+    ["Suppliers", "/suppliers", <LocalShippingOutlined />],
+    ["Customers", "/customers", <PeopleAltOutlined />],
+    ["Purchases", "/purchases", <ShoppingCartOutlined />],
+    ["Sales", "/sales", <PointOfSaleOutlined />],
+    ["Stock", "/stock", <WarehouseOutlined />],
+    ["Payments", "/payments", <PaymentsOutlined />],
+    ["Reports", "/reports", <AssessmentOutlined />],
+    ["Users", "/users", <ManageAccountsOutlined />],
+    ["Settings", "/settings", <SettingsOutlined />],
   ];
   const [selected, setSelected] = useState(0);
   const handlSelectedComponent = (event, index) => {
@@ -77,48 +56,25 @@ export default function SideBarComponent() {
   };
   return (
     <>
-      <List>
-        {sideBarComponent.map((comp, index) => (
-          <ListItem disablePadding dense={true} key={index}>
-            <Box width="100%">
+      <Box component="aside" className="sidebar">
+        <List sx={{ px: 1.5, py: 1 }}>
+          {sideBarComponent.map(([title, path, icon], index) => (
+            <ListItem disablePadding key={path} sx={{ mb: 0.25 }}>
               <ListItemButton
-                onClick={(event) => {
-                  handlSelectedComponent(event, index);
-                  navigateTo(comp.title.toLocaleLowerCase());
-                }}
-                // selected={}
-                selected={
-                  index === selected &&
-                  currentPage === "/" + comp.title.toLowerCase()
-                }
-                sx={{
-                  mb: 3,
-                  borderLeft: 0,
-                  borderColor: "primary.main",
-                  ml: 1,
-                }}
+                onClick={() => navigateTo(path)}
+                selected={currentPage === path}
+                className="sidebar-link"
               >
-                <ListItemIcon>
-                  <IconButton>{comp.component}</IconButton>
-                </ListItemIcon>
-                {/* <Link
-                  to={"" + comp.title.toLocaleLowerCase()}
-                  className="router-link"
-                > */}
+                <ListItemIcon sx={{ minWidth: 42, color: "inherit" }}>{icon}</ListItemIcon>
                 <ListItemText
-                  primary={comp.title}
-                  primaryTypographyProps={{
-                    fontSize: "medium",
-                    fontWeight: selected === index ? "bold" : "",
-                    color: selected === index ? "primary.main" : "inherit",
-                  }}
+                  primary={title}
+                  primaryTypographyProps={{ fontSize: 14, fontWeight: 600 }}
                 />
-                {/* </Link> */}
               </ListItemButton>
-            </Box>
-          </ListItem>
-        ))}
-      </List>
+            </ListItem>
+          ))}
+        </List>
+      </Box>
       {/* <Snackbar open={open} autoHideDuration={6000} onClose={handleClose}>
         <Alert onClose={handleClose} severity="success" sx={{ width: '100%' }}>
           This is a success message!
