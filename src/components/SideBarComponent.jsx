@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+/* eslint-disable react/prop-types, react/jsx-key */
 import "../../public/styles/links.css";
 import {
   List,
@@ -6,11 +6,9 @@ import {
   ListItemIcon,
   ListItemText,
   ListItemButton,
-  IconButton,
   Box,
-  Snackbar,
-  Alert,
-  Button,
+  Drawer,
+  useMediaQuery,
 } from "@mui/material";
 import {
   DashboardOutlined, CategoryOutlined, BrandingWatermarkOutlined,
@@ -21,19 +19,15 @@ import {
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 
-export default function SideBarComponent() {
+export default function SideBarComponent({ mobileOpen, onMobileClose }) {
   const navigate = useNavigate();
+  const isMobile = useMediaQuery("(max-width:900px)");
   const navigateTo = (to) => {
     navigate(to);
+    if (isMobile) onMobileClose();
   };
   const location = useLocation();
   const currentPage = location.pathname;
-  console.log(currentPage);
-  // const styles = theme => ({
-  //     listItemText:{
-  //         fontSize:'0.7em',//Insert your required size
-  //     }
-  //     });
   const sideBarComponent = [
     ["Dashboard", "/dashboard", <DashboardOutlined />],
     ["Categories", "/categories", <CategoryOutlined />],
@@ -50,49 +44,38 @@ export default function SideBarComponent() {
     ["Users", "/users", <ManageAccountsOutlined />],
     ["Settings", "/settings", <SettingsOutlined />],
   ];
-  const [selected, setSelected] = useState(0);
-  const handlSelectedComponent = (event, index) => {
-    setSelected(index);
-  };
-  return (
-    <>
-      <Box component="aside" className="sidebar">
-        <List sx={{ px: 1.5, py: 1 }}>
-          {sideBarComponent.map(([title, path, icon], index) => (
-            <ListItem disablePadding key={path} sx={{ mb: 0.25 }}>
-              <ListItemButton
-                onClick={() => navigateTo(path)}
-                selected={currentPage === path}
-                className="sidebar-link"
-              >
-                <ListItemIcon sx={{ minWidth: 42, color: "inherit" }}>{icon}</ListItemIcon>
-                <ListItemText
-                  primary={title}
-                  primaryTypographyProps={{ fontSize: 14, fontWeight: 600 }}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
-        </List>
-      </Box>
-      {/* <Snackbar open={open} autoHideDuration={6000} onClose={handleClose}>
-        <Alert onClose={handleClose} severity="success" sx={{ width: '100%' }}>
-          This is a success message!
-        </Alert>
-      </Snackbar> */}
-    </>
+  const navigation = (
+    <List sx={{ px: 1.5, py: 1 }}>
+      {sideBarComponent.map(([title, path, icon]) => (
+        <ListItem disablePadding key={path} sx={{ mb: 0.25 }}>
+          <ListItemButton
+            onClick={() => navigateTo(path)}
+            selected={currentPage === path}
+            className="sidebar-link"
+          >
+            <ListItemIcon sx={{ minWidth: 42, color: "inherit" }}>{icon}</ListItemIcon>
+            <ListItemText
+              primary={title}
+              primaryTypographyProps={{ fontSize: 14, fontWeight: 600 }}
+            />
+          </ListItemButton>
+        </ListItem>
+      ))}
+    </List>
   );
-  //   const [open, setOpen] = React.useState(false);
 
-  //   const handleClick = () => {
-  //     setOpen(true);
-  //   };
-
-  //   const handleClose = (event, reason) => {
-  //     if (reason === 'clickaway') {
-  //       return;
-  //     }
-
-  //     setOpen(false);
-  //   };
+  return isMobile ? (
+    <Drawer
+      open={mobileOpen}
+      onClose={onMobileClose}
+      ModalProps={{ keepMounted: true }}
+      PaperProps={{ sx: { width: 232, pt: 1 } }}
+    >
+      {navigation}
+    </Drawer>
+  ) : (
+    <Box component="aside" className="sidebar">
+      {navigation}
+    </Box>
+  );
 }

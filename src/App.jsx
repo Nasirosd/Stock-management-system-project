@@ -1,5 +1,5 @@
 import Inter from "../public/static/fonts/Inter.ttf";
-import { ThemeProvider, CssBaseline, createTheme, Box } from "@mui/material";
+import { ThemeProvider, CssBaseline, createTheme } from "@mui/material";
 import RootComponent from "./components/RootComponent";
 import {
   Route,
@@ -18,7 +18,7 @@ function App() {
     spacing: 4,
     palette: {
       mode: "light",
-      primary: { main: "#4f46e5" },
+      primary: { main: "#16803c" },
       background: { default: "#f6f7fb", paper: "#ffffff" },
       text: { primary: "#172033", secondary: "#697386" },
     },
@@ -55,7 +55,14 @@ function App() {
     createRoutesFromElements(
       <>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<RootComponent />}>
+        <Route
+          path="/"
+          element={
+            sessionStorage.getItem("stock-auth") === "true"
+              ? <RootComponent />
+              : <Navigate to="/login" replace />
+          }
+        >
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/categories" element={<ModulePage module="categories" />} />

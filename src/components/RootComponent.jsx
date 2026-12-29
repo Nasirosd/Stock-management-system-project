@@ -1,15 +1,21 @@
-import React from "react";
+/* eslint-disable react/prop-types */
+import { useState } from "react";
 import NavBarComponent from "./NavBarComponent";
-import { Box, Grid } from "@mui/material";
+import { Box } from "@mui/material";
 import SideBarComponent from "./SideBarComponent";
 import { Outlet } from "react-router-dom";
 
 export default function RootComponent() {
+  const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
+
   return (
     <Box className="app-shell">
-      <NavBarComponent />
+      <NavBarComponent onMenuToggle={() => setMobileNavigationOpen(true)} />
       <Box className="app-body">
-        <SideBarComponent />
+        <SideBarComponent
+          mobileOpen={mobileNavigationOpen}
+          onMobileClose={() => setMobileNavigationOpen(false)}
+        />
         <Box component="main" className="app-content">
           <Outlet />
         </Box>
